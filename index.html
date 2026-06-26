@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 9D Ultra Experience ✨</title>
+    <style>
+        :root {
+            --neon-pink: #ff2d95;
+            --neon-blue: #00d4ff;
+            --neon-purple: #b347ea;
+            --neon-gold: #ffd700;
+            --neon-cyan: #00ffcc;
+            --deep-bg: #050510;
+            --card-bg: rgba(10, 10, 30, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: var(--deep-bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ============ CANVAS BACKGROUND ============ */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ============ ANIMATED GRADIENT ORB LAYERS (9D DEPTH) ============ */
+        .orb-layer {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+            animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff2d95 0%, transparent 70%);
+            top: -15%;
+            left: -10%;
+            animation: floatOrb1 8s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #00d4ff 0%, transparent 70%);
+            bottom: -20%;
+            right: -8%;
+            animation: floatOrb2 10s ease-in-out infinite;
+        }
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #b347ea 0%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            animation: floatOrb3 12s ease-in-out infinite;
+        }
+        .orb-4 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            top: 10%;
+            right: 15%;
+            animation: floatOrb4 7s ease-in-out infinite;
+        }
+        .orb-5 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #00ffcc 0%, transparent 70%);
+            bottom: 10%;
+            left: 20%;
+            animation: floatOrb5 9s ease-in-out infinite;
+        }
+
+        @keyframes floatOrb1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(120px, 80px) scale(1.3);
+            }
+            50% {
+                transform: translate(-40px, 150px) scale(0.8);
+            }
+            75% {
+                transform: translate(-100px, -30px) scale(1.2);
+            }
+        }
+        @keyframes floatOrb2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(-100px, -100px) scale(1.4);
+            }
+            50% {
+                transform: translate(60px, -40px) scale(0.7);
+            }
+            75% {
+                transform: translate(130px, 60px) scale(1.3);
+            }
+        }
+        @keyframes floatOrb3 {
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            33% {
+                transform: translate(-30%, -70%) scale(1.5);
+            }
+            66% {
+                transform: translate(-70%, -20%) scale(0.7);
+            }
+        }
+        @keyframes floatOrb4 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate(-80px, 60px) scale(1.6) rotate(180deg);
+            }
+        }
+        @keyframes floatOrb5 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate(70px, -90px) scale(1.5) rotate(-180deg);
+            }
+        }
+
+        /* ============ MAIN CONTAINER ============ */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* ============ 9D ROTATING RING SYSTEM ============ */
+        .ring-system {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            perspective: 900px;
+        }
+        .ring-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            animation: ringRotate3D 6s linear infinite;
+        }
+        .ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transform-style: preserve-3d;
+        }
+        .ring-1 {
+            width: 260px;
+            height: 260px;
+            margin: -130px 0 0 -130px;
+            border-color: rgba(255, 45, 149, 0.7);
+            box-shadow: 0 0 40px rgba(255, 45, 149, 0.5), 0 0 80px rgba(255, 45, 149, 0.2),
+                inset 0 0 40px rgba(255, 45, 149, 0.15);
+            animation: ringPulse1 2s ease-in-out infinite;
+        }
+        .ring-2 {
+            width: 200px;
+            height: 200px;
+            margin: -100px 0 0 -100px;
+            border-color: rgba(0, 212, 255, 0.7);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.5), 0 0 80px rgba(0, 212, 255, 0.2),
+                inset 0 0 40px rgba(0, 212, 255, 0.15);
+            animation: ringPulse2 2.5s ease-in-out infinite;
+            transform: rotateX(60deg) rotateY(30deg);
+        }
+        .ring-3 {
+            width: 140px;
+            height: 140px;
+            margin: -70px 0 0 -70px;
+            border-color: rgba(179, 71, 234, 0.7);
+            box-shadow: 0 0 40px rgba(179, 71, 234, 0.5), 0 0 80px rgba(179, 71, 234, 0.2),
+                inset 0 0 40px rgba(179, 71, 234, 0.15);
+            animation: ringPulse3 1.8s ease-in-out infinite;
+            transform: rotateX(-50deg) rotateY(-40deg);
+        }
+        .ring-4 {
+            width: 80px;
+            height: 80px;
+            margin: -40px 0 0 -40px;
+            border-color: rgba(255, 215, 0, 0.7);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.2),
+                inset 0 0 30px rgba(255, 215, 0, 0.15);
+            animation: ringPulse4 1.5s ease-in-out infinite;
+            transform: rotateY(70deg) rotateX(20deg);
+        }
+        .ring-5 {
+            width: 40px;
+            height: 40px;
+            margin: -20px 0 0 -20px;
+            border-color: rgba(0, 255, 204, 0.8);
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.6), 0 0 50px rgba(0, 255, 204, 0.3);
+            animation: ringPulse5 1s ease-in-out infinite;
+            transform: rotateZ(45deg) rotateX(30deg);
+        }
+
+        @keyframes ringRotate3D {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+            }
+            100% {
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+            }
+        }
+        @keyframes ringPulse1 {
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(255, 45, 149, 0.5), 0 0 80px rgba(255, 45, 149, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(255, 45, 149, 0.9), 0 0 150px rgba(255, 45, 149, 0.4);
+            }
+        }
+        @keyframes ringPulse2 {
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(0, 212, 255, 0.5), 0 0 80px rgba(0, 212, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(0, 212, 255, 0.9), 0 0 150px rgba(0, 212, 255, 0.4);
+            }
+        }
+        @keyframes ringPulse3 {
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(179, 71, 234, 0.5), 0 0 80px rgba(179, 71, 234, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(179, 71, 234, 0.9), 0 0 150px rgba(179, 71, 234, 0.4);
+            }
+        }
+        @keyframes ringPulse4 {
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 215, 0, 0.9), 0 0 120px rgba(255, 215, 0, 0.4);
+            }
+        }
+        @keyframes ringPulse5 {
+            0%,
+            100% {
+                box-shadow: 0 0 25px rgba(0, 255, 204, 0.6), 0 0 50px rgba(0, 255, 204, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(0, 255, 204, 1), 0 0 100px rgba(0, 255, 204, 0.6);
+            }
+        }
+
+        /* ============ CENTER GLOW SPHERE ============ */
+        .center-sphere {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            margin: -15px 0 0 -15px;
+            border-radius: 50%;
+            background: #ffffff;
+            z-index: 5;
+            box-shadow: 0 0 60px 20px rgba(255, 255, 255, 0.8), 0 0 120px 40px rgba(200, 180, 255, 0.5),
+                0 0 200px 60px rgba(255, 100, 200, 0.3);
+            animation: sphereGlow 1.5s ease-in-out infinite;
+        }
+        @keyframes sphereGlow {
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 60px 20px rgba(255, 255, 255, 0.8), 0 0 120px 40px rgba(200, 180, 255, 0.5);
+            }
+            50% {
+                transform: scale(1.8);
+                box-shadow: 0 0 100px 35px rgba(255, 255, 255, 1), 0 0 180px 60px rgba(200, 180, 255, 0.8),
+                    0 0 250px 80px rgba(255, 100, 200, 0.5);
+            }
+        }
+
+        /* ============ GLASS CARD / UI LAYOUT ============ */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 35px 40px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+                0 1px 0 rgba(255, 255, 255, 0.1) inset;
+            animation: cardFloat 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.06), transparent,
+                    rgba(255, 255, 255, 0.06), transparent);
+            animation: cardShine 6s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes cardFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        @keyframes cardShine {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .glass-card .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .glass-card .subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ COUNTDOWN TIMER ============ */
+        .countdown-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .countdown-number {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff2d95, #ff6b6b, #ffd700, #00d4ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 2s ease-in-out infinite;
+            line-height: 1;
+            filter: drop-shadow(0 0 30px rgba(255, 100, 150, 0.6));
+            min-width: 70px;
+            text-align: center;
+        }
+        .countdown-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: labelPulse 1s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        @keyframes labelPulse {
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ============ PROGRESS RING ============ */
+        .progress-ring-wrap {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            z-index: 1;
+        }
+        .progress-ring-wrap svg {
+            width: 100px;
+            height: 100px;
+            transform: rotate(-90deg);
+        }
+        .progress-ring-wrap .bg-circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 4;
+        }
+        .progress-ring-wrap .fg-circle {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.15s linear;
+        }
+
+        /* ============ FLOATING PARTICLES AROUND CARD ============ */
+        .floating-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: sparkFloat 3s ease-in-out infinite;
+        }
+        @keyframes sparkFloat {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0;
+            }
+            25% {
+                opacity: 1;
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 600px) {
+            .ring-system {
+                width: 200px;
+                height: 200px;
+            }
+            .ring-1 {
+                width: 180px;
+                height: 180px;
+                margin: -90px 0 0 -90px;
+            }
+            .ring-2 {
+                width: 140px;
+                height: 140px;
+                margin: -70px 0 0 -70px;
+            }
+            .ring-3 {
+                width: 100px;
+                height: 100px;
+                margin: -50px 0 0 -50px;
+            }
+            .ring-4 {
+                width: 55px;
+                height: 55px;
+                margin: -27px 0 0 -27px;
+            }
+            .ring-5 {
+                width: 28px;
+                height: 28px;
+                margin: -14px 0 0 -14px;
+            }
+            .countdown-number {
+                font-size: 3.5rem;
+                min-width: 50px;
+            }
+            .glass-card {
+                padding: 25px 20px;
+                border-radius: 18px;
+            }
+            .glass-card .title {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+            .center-sphere {
+                width: 20px;
+                height: 20px;
+                margin: -10px 0 0 -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating orbs for 9D depth -->
+    <div class="orb-layer orb-1"></div>
+    <div class="orb-layer orb-2"></div>
+    <div class="orb-layer orb-3"></div>
+    <div class="orb-layer orb-4"></div>
+    <div class="orb-layer orb-5"></div>
+
+    <!-- Particle canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main UI -->
+    <div class="main-container">
+        <!-- 9D Ring System -->
+        <div class="ring-system">
+            <div class="ring-container">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="ring ring-4"></div>
+                <div class="ring ring-5"></div>
+            </div>
+            <div class="center-sphere"></div>
+        </div>
+
+        <!-- Glass Card UI -->
+        <div class="glass-card">
+            <p class="title">⚡ Redirecting ⚡</p>
+            <p class="subtitle">Please wait...</p>
+            <div style="height:15px;"></div>
+            <div class="countdown-display">
+                <span class="countdown-number" id="countdownNum">5</span>
+            </div>
+            <div style="height:10px;"></div>
+            <div class="progress-ring-wrap">
+                <svg viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff2d95"/>
+                            <stop offset="50%" stop-color="#ffd700"/>
+                            <stop offset="100%" stop-color="#00d4ff"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="bg-circle" cx="50" cy="50" r="44"/>
+                    <circle class="fg-circle" id="progressCircle" cx="50" cy="50" r="44"
+                    stroke-dasharray="276.46" stroke-dashoffset="0"/>
+                </svg>
+            </div>
+            <div style="height:8px;"></div>
+            <span class="countdown-label" id="statusLabel">Redirecting in 5s</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============ CONFIG ============
+            const REDIRECT_URL =
+                'https://sites.google.com/view/dichvusocialentitysonha/home/dich-vu-backlink';
+            const TOTAL_SECONDS = 5;
+            const CIRCUMFERENCE = 2 * Math.PI * 44; // r=44 => ~276.46
+
+            // ============ DOM ELEMENTS ============
+            const countdownNum = document.getElementById('countdownNum');
+            const statusLabel = document.getElementById('statusLabel');
+            const progressCircle = document.getElementById('progressCircle');
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Set initial progress
+            progressCircle.style.strokeDasharray = CIRCUMFERENCE;
+            progressCircle.style.strokeDashoffset = '0';
+
+            // ============ CANVAS SETUP ============
+            let width, height;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // ============ PARTICLE SYSTEM ============
+            const particles = [];
+            const MAX_PARTICLES = 120;
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                    // Randomize initial position
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                }
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.6;
+                    this.speedY = (Math.random() - 0.5) * 0.6;
+                    this.life = Math.random() * 300 + 100;
+                    this.maxLife = this.life;
+                    // Random warm color
+                    const hue = Math.random() * 60 + 280; // purples to pinks to reds
+                    this.color = `hsla(${hue}, 90%, 65%,`;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.life--;
+                    // Bounce off edges
+                    if (this.x < 0 || this.x > width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > height) this.speedY *= -1;
+                    if (this.life <= 0) this.reset();
+                }
+                draw(ctx) {
+                    const alpha = Math.min(1, this.life / this.maxLife) * 0.8;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color + alpha + ')';
+                    ctx.fill();
+                    // Glow
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color + alpha * 0.3 + ')';
+                    ctx.fill();
+                }
+            }
+
+            // Initialize particles
+            for (let i = 0; i < MAX_PARTICLES; i++) {
+                particles.push(new Particle());
+            }
+
+            // ============ MOUSE INTERACTION PARTICLES ============
+            let mouseX = width / 2;
+            let mouseY = height / 2;
+            const mouseParticles = [];
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                // Spawn burst particles near mouse
+                for (let i = 0; i < 3; i++) {
+                    mouseParticles.push({
+                        x: mouseX,
+                        y: mouseY,
+                        size: Math.random() * 3 + 1,
+                        speedX: (Math.random() - 0.5) * 4,
+                        speedY: (Math.random() - 0.5) * 4,
+                        life: 40 + Math.random() * 30,
+                        maxLife: 70,
+                        hue: Math.random() * 360,
+                    });
+                }
+                if (mouseParticles.length > 150) mouseParticles.splice(0, mouseParticles.length - 150);
+            });
+
+            // Touch support
+            window.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                mouseX = touch.clientX;
+                mouseY = touch.clientY;
+                for (let i = 0; i < 3; i++) {
+                    mouseParticles.push({
+                        x: mouseX,
+                        y: mouseY,
+                        size: Math.random() * 3 + 1,
+                        speedX: (Math.random() - 0.5) * 4,
+                        speedY: (Math.random() - 0.5) * 4,
+                        life: 40 + Math.random() * 30,
+                        maxLife: 70,
+                        hue: Math.random() * 360,
+                    });
+                }
+                if (mouseParticles.length > 150) mouseParticles.splice(0, mouseParticles.length - 150);
+            });
+
+            // ============ ANIMATION LOOP ============
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw background particles
+                for (const p of particles) {
+                    p.update();
+                    p.draw(ctx);
+                }
+
+                // Draw mouse particles
+                for (let i = mouseParticles.length - 1; i >= 0; i--) {
+                    const mp = mouseParticles[i];
+                    mp.x += mp.speedX;
+                    mp.y += mp.speedY;
+                    mp.life--;
+                    if (mp.life <= 0) {
+                        mouseParticles.splice(i, 1);
+                        continue;
+                    }
+                    const alpha = mp.life / mp.maxLife;
+                    ctx.beginPath();
+                    ctx.arc(mp.x, mp.y, mp.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${mp.hue}, 90%, 65%, ${alpha})`;
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(mp.x, mp.y, mp.size * 3, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${mp.hue}, 90%, 65%, ${alpha * 0.25})`;
+                    ctx.fill();
+                }
+
+                // Draw connecting lines between nearby particles for "constellation" effect
+                const allPts = [...particles, ...mouseParticles.map(mp => ({ x: mp.x, y: mp.y }))];
+                for (let i = 0; i < allPts.length; i++) {
+                    for (let j = i + 1; j < allPts.length; j++) {
+                        const dx = allPts[i].x - allPts[j].x;
+                        const dy = allPts[i].y - allPts[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 80) {
+                            ctx.beginPath();
+                            ctx.moveTo(allPts[i].x, allPts[i].y);
+                            ctx.lineTo(allPts[j].x, allPts[j].y);
+                            ctx.strokeStyle = `rgba(255,255,255,${0.06 * (1 - dist / 80)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // ============ COUNTDOWN LOGIC ============
+            let remainingSeconds = TOTAL_SECONDS;
+            const startTime = Date.now();
+            const totalMs = TOTAL_SECONDS * 1000;
+
+            function updateCountdown() {
+                const elapsed = Date.now() - startTime;
+                const remaining = Math.max(0, totalMs - elapsed);
+                const secondsLeft = Math.ceil(remaining / 1000);
+
+                // Update number
+                if (secondsLeft !== remainingSeconds) {
+                    remainingSeconds = secondsLeft;
+                    countdownNum.textContent = secondsLeft;
+                    statusLabel.textContent =
+                        secondsLeft <= 1 ? 'Redirecting now...' : `Redirecting in ${secondsLeft}s`;
+
+                    // Pulse animation trigger
+                    countdownNum.style.transform = 'scale(1.4)';
+                    countdownNum.style.transition = 'transform 0.15s ease-out';
+                    setTimeout(() => {
+                        countdownNum.style.transform = 'scale(1)';
+                        countdownNum.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    }, 150);
+                }
+
+                // Update progress ring
+                const progress = elapsed / totalMs;
+                const offset = CIRCUMFERENCE * progress;
+                progressCircle.style.strokeDashoffset = offset;
+
+                // Check redirect
+                if (elapsed >= totalMs) {
+                    // Final frame
+                    countdownNum.textContent = '0';
+                    progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
+                    statusLabel.textContent = '🚀 Going now...';
+                    // Redirect
+                    window.location.href = REDIRECT_URL;
+                    return;
+                }
+
+                requestAnimationFrame(updateCountdown);
+            }
+
+            // Small delay before starting for visual impact
+            setTimeout(() => {
+                updateCountdown();
+            }, 300);
+
+            // ============ CLICK TO REDIRECT IMMEDIATELY ============
+            document.addEventListener('click', (e) => {
+                // Only if clicking on the card area or ring
+                const target = e.target;
+                if (target.closest('.glass-card') || target.closest('.ring-system') || target.closest(
+                        '.main-container')) {
+                    window.location.href = REDIRECT_URL;
+                }
+            });
+
+            // ============ KEYPRESS TO REDIRECT ============
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'r') {
+                    window.location.href = REDIRECT_URL;
+                }
+            });
+
+            console.log('%c✨ 9D Ultra Experience Ready ✨',
+                'font-size:20px; color:#ff2d95; text-shadow: 0 0 20px #ff2d95;');
+            console.log('%cRedirecting in ' + TOTAL_SECONDS + ' seconds...',
+                'color:#00d4ff; font-size:14px;');
+            console.log('%cClick the card or press Enter to redirect instantly.',
+                'color:#ffd700; font-size:12px;');
+        })();
+    </script>
+</body>
+</html>
